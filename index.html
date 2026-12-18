@@ -83,6 +83,33 @@
       text-decoration: none;
       color: var(--navy);
     }
+    .brand-mark-page {
+      transform-box: fill-box;
+      animation-duration: 720ms;
+      animation-timing-function: cubic-bezier(0.2, 0.75, 0.25, 1);
+      animation-fill-mode: both;
+    }
+    .brand-mark-page-left {
+      transform-origin: 100% 90%;
+      animation-name: brand-book-open-left;
+    }
+    .brand-mark-page-right {
+      transform-origin: 0% 90%;
+      animation-name: brand-book-open-right;
+    }
+    @keyframes brand-book-open-left {
+      from { transform: scaleX(0.08) rotate(-7deg); opacity: 0.65; }
+      to { transform: scaleX(1) rotate(0); opacity: 1; }
+    }
+    @keyframes brand-book-open-right {
+      from { transform: scaleX(0.08) rotate(7deg); opacity: 0.65; }
+      to { transform: scaleX(1) rotate(0); opacity: 1; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .brand-mark-page {
+        animation: none;
+      }
+    }
     .brand-title { font-weight: 800; font-size: 1.15rem; letter-spacing: -0.02em; line-height: 1.1; }
     .brand-sub { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; color: var(--crimson); text-transform: uppercase; }
 
@@ -247,6 +274,61 @@
       padding: 22px;
       margin-bottom: 24px;
     }
+    .skill-section { display: none; }
+    body[data-view="skill"] .skill-section[data-skill-active="true"] { display: block; }
+    body[data-view="skill"] #top > .hero,
+    body[data-view="skill"] #top > .analytics-grid,
+    body[data-view="skill"] #history-section { display: none !important; }
+    .skill-workspace-content { margin-top: 18px; }
+    .skill-flow {
+      padding: 18px;
+      border: 1px solid var(--track-border);
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--track-primary-soft), #fff 75%);
+    }
+    .skill-flow-header, .skill-flow-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .skill-flow-header { margin-bottom: 14px; }
+    .skill-flow-title { color: var(--navy); font-size: 1.15rem; }
+    .skill-flow-step { color: var(--track-primary-dark); font-size: 0.76rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; }
+    .skill-test-list, .skill-mode-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; }
+    .skill-test-card, .skill-mode-card {
+      display: block;
+      width: 100%;
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--surface);
+      color: var(--text);
+      text-align: left;
+      cursor: pointer;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+    }
+    .skill-test-card:hover, .skill-mode-card:hover { border-color: var(--track-primary); transform: translateY(-1px); }
+    .skill-test-card[aria-pressed="true"], .skill-mode-card[aria-pressed="true"] {
+      border-color: var(--track-primary);
+      box-shadow: 0 0 0 2px var(--track-border);
+    }
+    .skill-test-card strong, .skill-mode-card strong { display: block; color: var(--navy); margin-bottom: 5px; }
+    .skill-test-card span, .skill-mode-card span { display: block; color: var(--muted); font-size: 0.82rem; }
+    .skill-flow-copy { color: var(--muted); font-size: 0.88rem; margin: 0 0 12px; }
+    .skill-flow-actions { margin-top: 14px; }
+    .skill-flow-status { color: var(--track-primary-dark); font-size: 0.82rem; font-weight: 700; }
+    .skill-simulator-clock { display: inline-flex; align-items: center; gap: 8px; }
+    .skill-simulator-warning { display: none; margin-top: 12px; color: #92400E; font-weight: 800; }
+    .skill-simulator-warning.visible { display: block; }
+    body[data-mode="simple"] #reading-timer,
+    body[data-mode="simple"] #reading-timer-btn,
+    body[data-mode="simple"] #reading-warning,
+    body[data-mode="simple"] #skill-simulator-clock,
+    body[data-mode="simple"] #skill-simulator-warning { display: none !important; }
+    body[data-mode="simple"] .skill-flow { border-style: dashed; }
+    body[data-theme="dark"] .skill-flow { background: linear-gradient(135deg, var(--track-primary-soft), var(--surface) 75%); }
     .section-head {
       display: flex;
       flex-wrap: wrap;
@@ -585,13 +667,17 @@
 
   <header class="topbar">
     <div class="topbar-inner">
-      <a href="#top" class="brand">
-        <svg width="36" height="36" viewBox="0 0 64 64" aria-hidden="true">
+      <a href="#top" class="brand" onclick="openHome(); return false;">
+        <svg class="brand-mark" width="36" height="36" viewBox="0 0 64 64" aria-hidden="true">
           <path d="M8 46 Q20 38 32 45 Q44 38 56 46 L52 52 Q42 45 32 51 Q22 45 12 52 Z" fill="#1B234A"/>
-          <path d="M32 43 Q19 32 16 14 Q26 22 32 39 Z" fill="#1B234A"/>
-          <path d="M32 42 Q26 26 27 8 Q35 20 32 40 Z" fill="#C92A2A"/>
-          <path d="M32 42 Q39 26 42 10 Q46 25 32 40 Z" fill="#1B234A"/>
-          <path d="M32 43 Q46 31 51 16 Q49 32 32 41 Z" fill="#C92A2A"/>
+          <g class="brand-mark-page brand-mark-page-left">
+            <path d="M32 43 Q19 32 16 14 Q26 22 32 39 Z" fill="#1B234A"/>
+            <path d="M32 42 Q26 26 27 8 Q35 20 32 40 Z" fill="#C92A2A"/>
+          </g>
+          <g class="brand-mark-page brand-mark-page-right">
+            <path d="M32 42 Q39 26 42 10 Q46 25 32 40 Z" fill="#1B234A"/>
+            <path d="M32 43 Q46 31 51 16 Q49 32 32 41 Z" fill="#C92A2A"/>
+          </g>
         </svg>
         <div>
           <div class="brand-title">EngKitob</div>
@@ -605,12 +691,12 @@
       </div>
 
       <nav class="nav-links" aria-label="Sections">
-        <a href="#top" data-i18n="navHome">Home</a>
-        <a href="#reading-section" data-i18n="navReading">Reading</a>
-        <a href="#listening-section" data-i18n="navListening">Listening</a>
-        <a href="#writing-section" data-i18n="navWriting">Writing</a>
-        <a href="#speaking-section" data-i18n="navSpeaking">Speaking</a>
-        <a href="#history-section" data-i18n="navHistory">History</a>
+        <a href="#top" data-i18n="navHome" onclick="openHome(); return false;">Home</a>
+        <a href="#reading-section" data-i18n="navReading" onclick="openSkill('reading'); return false;">Reading</a>
+        <a href="#listening-section" data-i18n="navListening" onclick="openSkill('listening'); return false;">Listening</a>
+        <a href="#writing-section" data-i18n="navWriting" onclick="openSkill('writing'); return false;">Writing</a>
+        <a href="#speaking-section" data-i18n="navSpeaking" onclick="openSkill('speaking'); return false;">Speaking</a>
+        <a href="#history-section" data-i18n="navHistory" onclick="openHistory(); return false;">History</a>
       </nav>
       <div class="preferences-bar" aria-label="Display preferences">
         <label><span data-i18n="languageLabel">Language</span>
@@ -662,19 +748,19 @@
 
       <div class="hero-right">
         <div class="quick-grid">
-          <button type="button" class="quick-card" onclick="document.getElementById('reading-section').scrollIntoView()">
+          <button type="button" class="quick-card" onclick="openSkill('reading')">
             <strong>Reading</strong>
             <span>40 Qs · 60 min</span>
           </button>
-          <button type="button" class="quick-card" onclick="document.getElementById('listening-section').scrollIntoView()">
+          <button type="button" class="quick-card" onclick="openSkill('listening')">
             <strong>Listening</strong>
             <span>4 Sections · 4 Accents</span>
           </button>
-          <button type="button" class="quick-card" onclick="document.getElementById('writing-section').scrollIntoView()">
+          <button type="button" class="quick-card" onclick="openSkill('writing')">
             <strong>Writing</strong>
             <span>Task 1 &amp; 2 Examiner Rubric</span>
           </button>
-          <button type="button" class="quick-card" onclick="document.getElementById('speaking-section').scrollIntoView()">
+          <button type="button" class="quick-card" onclick="openSkill('speaking')">
             <strong>Speaking</strong>
             <span>Parts 1–3 + Four-Criterion Rubric</span>
           </button>
@@ -717,7 +803,7 @@
     </section>
 
     <!-- 1. READING SECTION -->
-    <section id="reading-section" class="panel">
+    <section id="reading-section" class="panel skill-section" data-skill="reading">
       <div class="section-head">
         <h2 data-i18n="readingTitle">1. IELTS Reading Studio</h2>
         <div class="controls-group">
@@ -776,7 +862,7 @@
     </section>
 
     <!-- 2. LISTENING SECTION -->
-    <section id="listening-section" class="panel">
+    <section id="listening-section" class="panel skill-section" data-skill="listening">
       <div class="section-head">
         <h2 data-i18n="listeningTitle">2. IELTS Listening Lab (4 Sections · 4 Accents)</h2>
         <div class="controls-group">
@@ -811,7 +897,7 @@
     </section>
 
     <!-- 3. WRITING SECTION -->
-    <section id="writing-section" class="panel">
+    <section id="writing-section" class="panel skill-section" data-skill="writing">
       <div class="section-head">
         <h2 data-i18n="writingTitle">3. IELTS Writing Examiner (Task 1 &amp; Task 2)</h2>
         <div class="controls-group">
@@ -832,7 +918,7 @@
     </section>
 
     <!-- 4. SPEAKING SECTION -->
-    <section id="speaking-section" class="panel">
+    <section id="speaking-section" class="panel skill-section" data-skill="speaking">
       <div class="section-head">
         <h2 data-i18n="speakingTitle">4. IELTS Speaking Studio (Parts 1–3)</h2>
         <div class="controls-group">
@@ -919,6 +1005,7 @@
 
   <script>
     const STORAGE_KEY = 'engkitob_v4_dual_track_state';
+    const READING_CONTENT_VERSION = 2;
 
     const READING_BANDS = {
       academic: [
@@ -1217,6 +1304,181 @@
       }
     };
 
+    DATA_BANK.academic.reading = [{
+      id: 'acad-reading-original-2026',
+      title: 'Academic Reading Paper 1: Water Clocks, Urban Heat & Scientific Models',
+      passages: [
+        {
+          title: 'Passage 1: The Water Clock and the Working Day',
+          meta: 'Academic · Paragraphs A–F · Questions 1–13',
+          paragraphs: [
+            { label: 'A', text: `Before mechanical clocks became common, communities used the movement of the sun, stars and flowing water to organise time. In the eastern Mediterranean, water clocks were already familiar several centuries before the Common Era. A simple vessel released water through a small opening, and marks on its inner wall showed how much time had passed. Such devices did not make time perfectly uniform: the rate of flow changed with water depth, temperature and the shape of the outlet. Nevertheless, they offered something a sundial could not: a way to measure an interval after dark or beneath a roof. Their value lay less in precision than in making duration visible and repeatable. Water was also widely available, and a vessel could be made from materials already used in domestic life. This made the principle adaptable even where specialist metalwork was beyond reach.` },
+            { label: 'B', text: `The earliest surviving descriptions suggest that water clocks served practical as well as ceremonial purposes. Officials could use them to limit speeches in public assemblies, while guards might divide a night watch into manageable periods. In some cities, a vessel was refilled at the beginning of a duty and inspected at its end. These uses did not require a clock to identify the hour in the modern sense; it was enough to establish that one person had worked for a longer or shorter interval than another. The device therefore helped turn time into a shared standard. Once a community accepted a particular vessel and procedure, disagreements about the length of a task became easier to settle. In courts, that common measure could support turn-taking, making it possible to give several speakers an agreed opportunity rather than relying on an official's memory.` },
+            { label: 'C', text: `Engineers improved the basic design by controlling the water level rather than allowing it to fall freely. In an outflow clock, a float could rise or descend with the water and move a pointer across a scale. A constant-level reservoir, meanwhile, supplied water to a measuring vessel at a steadier rate. Neither arrangement removed every source of error. Sediment could narrow an opening, and a small change in temperature altered the water's viscosity. Craftspeople responded with filters, replaceable outlets and calibration marks. Their solutions reveal a form of experimentation based on repeated observation: the clock was adjusted, compared with a known event and adjusted again. Precision was an achievement of maintenance, not simply of invention. A damaged mark or a poorly levelled vessel could undo the benefits of careful construction, so users needed practical knowledge as well as a working instrument.` },
+            { label: 'D', text: `The measurement of night hours posed a further difficulty. Daylight varies with the season, so dividing the period between sunset and sunrise into twelve equal parts produces hours of different lengths across the year. Some ancient systems accepted this seasonal variation because the hours were tied to the daylight cycle. Others sought more regular intervals for administration or astronomy. At an observatory, a water clock could continue to mark elapsed time while clouds hid the stars, but it could not by itself reveal a celestial position. Observers combined timed records with careful sky-watching. The instrument was therefore an aid to astronomical work rather than a replacement for direct observation. A recorded interval helped observers compare repeated appearances, although it did not remove the need to identify the objects in the sky.` },
+            { label: 'E', text: `Water clocks also acquired political meaning. A ruler who funded a public timepiece could present the city as orderly and technically capable, and a clock placed in a court or market made official time part of ordinary experience. Yet public access did not necessarily mean public control. Officials might regulate when a market opened, while the people who maintained the clock decided how accurately it ran. In this respect, timekeeping resembled other civic infrastructure: residents benefited from a common service, but its standards reflected decisions made by institutions. The surviving records rarely describe how ordinary users felt about these arrangements, so claims about popular enthusiasm should be treated cautiously. The clock's public position made time visible, but it did not make the authority behind the schedule equally visible to everyone.` },
+            { label: 'F', text: `The water clock did not disappear when gears and pendulums became available. In regions where metal was scarce or repair specialists were few, a vessel and a steady supply of water remained serviceable. Later designers also borrowed the principle of controlled flow for measuring short intervals and regulating processes. Its historical importance is consequently not a simple story of an inferior technology being replaced by a superior one. Instead, it shows how societies selected devices according to their purposes, resources and habits. The clock made duration measurable, but its meaning depended on who used it, what task it regulated and how much accuracy that task required. A device that suited a watchman's routine might be inadequate for a fine astronomical calculation, yet both could be appropriate in context.` }
+          ],
+          questions: [
+            { num: 1, type: 'True/False/Not Given', text: 'Water clocks could be used after sunset, unlike sundials.', options: ['TRUE', 'FALSE', 'NOT GIVEN'], answer: 'TRUE', exp: 'Paragraph A says water clocks could measure intervals after dark, which a sundial could not do.' },
+            { num: 2, type: 'True/False/Not Given', text: 'The earliest water clocks measured time with complete accuracy.', options: ['TRUE', 'FALSE', 'NOT GIVEN'], answer: 'FALSE', exp: 'Paragraph A explains that flow changed with depth, temperature and outlet shape.' },
+            { num: 3, type: 'True/False/Not Given', text: 'Public speakers were sometimes given a fixed interval by a water clock.', options: ['TRUE', 'FALSE', 'NOT GIVEN'], answer: 'TRUE', exp: 'Paragraph B says officials used clocks to limit speeches in public assemblies.' },
+            { num: 4, type: 'True/False/Not Given', text: 'Most citizens preferred water clocks to sundials.', options: ['TRUE', 'FALSE', 'NOT GIVEN'], answer: 'NOT GIVEN', exp: 'Paragraph A compares what the devices could do, but gives no evidence about citizens’ preferences.' },
+            { num: 5, type: 'Matching Headings', text: 'Choose the correct heading for Paragraph C.', options: ['i. Repair as part of accurate measurement', 'ii. The political use of public clocks', 'iii. Recording a changing night', 'iv. A device for measuring speech'], answer: 'i', exp: 'Paragraph C describes filters, calibration and repeated adjustment as necessary for precision.' },
+            { num: 6, type: 'Matching Headings', text: 'Choose the correct heading for Paragraph D.', options: ['i. Repair as part of accurate measurement', 'ii. The political use of public clocks', 'iii. Recording a changing night', 'iv. A device for measuring speech'], answer: 'iii', exp: 'Paragraph D explains seasonal night hours and the use of clocks during astronomical observation.' },
+            { num: 7, type: 'Matching Information', text: 'Which paragraph explains how a clock could help resolve disputes about work duration?', options: ['A', 'B', 'C', 'D', 'E', 'F'], answer: 'B', exp: 'Paragraph B explains how an agreed vessel and procedure made task durations easier to compare.' },
+            { num: 8, type: 'Matching Information', text: 'Which paragraph notes that historical evidence says little about ordinary users’ feelings?', options: ['A', 'B', 'C', 'D', 'E', 'F'], answer: 'E', exp: 'Paragraph E says surviving records rarely describe ordinary users’ reactions.' },
+            { num: 9, type: 'Matching Information', text: 'Which paragraph describes how a float could move a pointer?', options: ['A', 'B', 'C', 'D', 'E', 'F'], answer: 'C', exp: 'Paragraph C describes a float connected to a pointer and scale.' },
+            { num: 10, type: 'Summary Completion', text: 'Complete the summary. Use NO MORE THAN TWO WORDS from the passage. A sundial could not measure intervals after ______.', inputType: 'text', answer: 'dark', exp: 'Paragraph A states that a water clock could measure time after dark.' },
+            { num: 11, type: 'Summary Completion', text: 'Complete the summary. Use NO MORE THAN TWO WORDS from the passage. Sediment could narrow the clock’s ______.', inputType: 'text', answer: 'opening', exp: 'Paragraph C identifies a narrowed opening as a source of error.' },
+            { num: 12, type: 'Multiple Choice', text: 'Why did astronomical observers use water clocks?', options: ['A. To identify a star without looking at the sky', 'B. To record elapsed time when clouds obscured stars', 'C. To make seasonal hours equal', 'D. To replace all night observations'], answer: 'B', exp: 'Paragraph D says a clock continued marking elapsed time while clouds hid the stars, but did not replace observation.' },
+            { num: 13, type: 'Multiple Choice', text: 'What is the writer’s main point about the later history of water clocks?', options: ['A. They remained useful for some settings and purposes', 'B. They were universally banned after gears appeared', 'C. Their accuracy stopped improving', 'D. They were used only in royal courts'], answer: 'A', exp: 'Paragraph F explains that water clocks remained serviceable where resources and needs suited them.' }
+          ]
+        },
+        {
+          title: 'Passage 2: Cooling Streets, Measuring People',
+          meta: 'Academic · Paragraphs A–F · Questions 14–26',
+          paragraphs: [
+            { label: 'A', text: `When a city experiences a heatwave, temperature is often described as if it were a single number applying to everyone. Yet a shaded park, a crowded bus stop and a top-floor flat can have markedly different conditions on the same afternoon. Researchers studying urban heat therefore distinguish measurements taken at official weather stations from the temperatures residents encounter along streets and inside homes. The distinction matters because a city may meet a regional safety threshold while some neighbourhoods remain dangerously hot. A research team in the fictional port of Bellhaven set out to understand not only where heat accumulated, but also how people changed their routines in response. The project was commissioned after several summers in which emergency services reported uneven demand across the city. Planners wanted evidence that could guide practical measures, not simply a more detailed colour map.` },
+            { label: 'B', text: `The team first combined fixed sensors with short-term mobile readings. Sensors were attached to lamp posts at twelve sites, while volunteers carried calibrated instruments on scheduled walking routes. Measurements were taken at the same times on weekdays and weekends, and researchers recorded shade, surface type and traffic. The method revealed that a broad city average concealed sharp local contrasts: streets with little tree cover stayed warmer after sunset than nearby roads beside a canal. Mobile readings were useful for locating these differences, but they were not treated as a substitute for permanent stations. A passing vehicle, a sudden cloud or a sensor held close to a wall could distort an individual reading. To reduce these effects, volunteers repeated routes and noted unusual conditions in a shared log. The fixed equipment, in turn, allowed the team to check whether a pattern persisted beyond a single walk.` },
+            { label: 'C', text: `To find out what the numbers meant in daily life, the researchers interviewed residents in four districts. Some described moving errands to early morning; others kept children indoors or left windows open at night. Several shift workers said that the coolest hours were not available to them because they were commuting or sleeping. These accounts challenged a simple assumption in the original proposal: that residents could adapt merely by choosing a different time to be outdoors. Interviewees also pointed to costs that a temperature map could not show, including the price of a fan and the difficulty of cooling a rented room. The study treated such accounts as evidence about constraints, not as a representative survey of every household. Interviews were conducted in community venues and by telephone, giving people who could not attend a meeting another way to contribute. Researchers recorded recurring themes without claiming that every district had the same experience.` },
+            { label: 'D', text: `A second phase tested temporary shade structures at two bus stops. The research team compared surface and air readings before and after the canopies were installed, then asked passengers how comfortable they felt while waiting. The covered stops showed cooler surfaces in direct sun, but the difference in air temperature was modest and varied with wind. Passengers nevertheless reported that waiting felt less harsh because they were no longer exposed to direct sunlight. The researchers cautioned that this short trial could not establish whether a permanent canopy would reduce heat illness across a neighbourhood. It did, however, show why perceived comfort and instrument readings should be measured separately. The trial lasted only several weeks and involved stops with different patterns of use, so it was not designed to compare particular canopy materials. Its modest scale made it a test of method and immediate experience rather than a final evaluation of city policy.` },
+            { label: 'E', text: `Residents were not simply recipients of the study. A local advisory group reviewed draft maps and pointed out that two proposed sensor sites were beside locked service yards, where few people walked. Members recommended placing one instrument near a market and another beside a public housing block. This changed the sampling plan and made the results more relevant to everyday routes. Researchers also translated a summary into the languages most commonly spoken in the districts. Participation did not remove disagreements: some residents wanted immediate tree planting, while the team explained that young trees would take years to provide substantial shade and would need reliable watering. The group also raised questions about who would maintain new planting and whether shade could be added near homes without removing parking spaces. These discussions helped the researchers distinguish technical options from decisions requiring public agreement.` },
+            { label: 'F', text: `The Bellhaven project concluded that urban heat planning requires several kinds of evidence rather than a single ranking of hot streets. Fixed instruments establish patterns over time; mobile readings locate local variation; interviews reveal who can or cannot adapt; and small trials test possible interventions. None of these methods alone answers every question. A shaded stop may improve comfort without changing a district-wide average, while a citywide temperature fall may leave renters in poorly ventilated homes at risk. The researchers therefore recommended publishing uncertainty alongside maps and repeating measurements after interventions. Their argument was not that measurement should delay action, but that decisions become fairer when planners state what the available evidence can and cannot support. They also proposed checking whether improvements reach people who spend substantial time outdoors, rather than evaluating success only by citywide averages. This follow-up would require cooperation between public-health teams, transport staff and neighbourhood organisations.` }
+          ],
+          questions: [
+            { num: 14, type: 'Yes/No/Not Given', text: 'The Bellhaven researchers considered local experience as well as official temperature figures.', options: ['YES', 'NO', 'NOT GIVEN'], answer: 'YES', exp: 'Paragraphs A and C describe the contrast between station figures and residents’ routines and constraints.' },
+            { num: 15, type: 'Yes/No/Not Given', text: 'The team regarded mobile readings as more reliable than fixed sensors.', options: ['YES', 'NO', 'NOT GIVEN'], answer: 'NO', exp: 'Paragraph B says mobile readings helped locate variation but were not a substitute for permanent stations.' },
+            { num: 16, type: 'Yes/No/Not Given', text: 'Every shift worker interviewed could change when they travelled.', options: ['YES', 'NO', 'NOT GIVEN'], answer: 'NO', exp: 'Paragraph C says several shift workers could not use the coolest hours because of work, commuting or sleep.' },
+            { num: 17, type: 'Yes/No/Not Given', text: 'The study found that the temporary canopies eliminated heat-related illness.', options: ['YES', 'NO', 'NOT GIVEN'], answer: 'NOT GIVEN', exp: 'Paragraph D explicitly says the short trial could not establish an effect on heat illness.' },
+            { num: 18, type: 'Matching Information', text: 'Which paragraph describes residents changing the location of proposed sensors?', options: ['A', 'B', 'C', 'D', 'E', 'F'], answer: 'E', exp: 'Paragraph E says the advisory group proposed moving instruments from service yards to a market and housing block.' },
+            { num: 19, type: 'Matching Information', text: 'Which paragraph explains why some individual readings could be distorted?', options: ['A', 'B', 'C', 'D', 'E', 'F'], answer: 'B', exp: 'Paragraph B lists passing vehicles, cloud and sensor position as potential distortions.' },
+            { num: 20, type: 'Matching Information', text: 'Which paragraph compares recorded temperatures with passengers’ comfort reports?', options: ['A', 'B', 'C', 'D', 'E', 'F'], answer: 'D', exp: 'Paragraph D compares surface and air measurements with passengers’ accounts of comfort.' },
+            { num: 21, type: 'Matching Information', text: 'Which paragraph argues for publishing uncertainty and repeating measurements?', options: ['A', 'B', 'C', 'D', 'E', 'F'], answer: 'F', exp: 'Paragraph F recommends publishing uncertainty and taking measurements again after interventions.' },
+            { num: 22, type: 'Multiple Choice', text: 'What did the interviews reveal about the assumption that residents could choose when to go outside?', options: ['A. It overlooked work and housing constraints', 'B. It was confirmed by every resident', 'C. It applied only to children', 'D. It was based on indoor sensors'], answer: 'A', exp: 'Paragraph C explains that work schedules, commuting, rent and cooling costs constrained residents’ choices.' },
+            { num: 23, type: 'Multiple Choice', text: 'What did the shade-canopy trial demonstrate most clearly?', options: ['A. Air temperature always fell substantially', 'B. Comfort can improve even when air-temperature change is modest', 'C. Trees are unnecessary in cities', 'D. One trial proves a district-wide health benefit'], answer: 'B', exp: 'Paragraph D reports a modest, variable air-temperature change but less direct sun and better reported comfort.' },
+            { num: 24, type: 'Multiple Choice', text: 'Why did the advisory group’s involvement matter?', options: ['A. It removed the need for sensors', 'B. It made sampling sites more relevant to residents’ routes', 'C. It guaranteed agreement about planting', 'D. It shortened the heatwave'], answer: 'B', exp: 'Paragraph E says the group moved instruments to places where people actually walked.' },
+            { num: 25, type: 'Note Completion', text: 'Complete the notes. Use NO MORE THAN TWO WORDS from the passage. Volunteers carried ______ instruments along planned routes.', inputType: 'text', answer: 'calibrated', exp: 'Paragraph B says volunteers carried calibrated instruments on scheduled routes.' },
+            { num: 26, type: 'Note Completion', text: 'Complete the notes. Use NO MORE THAN TWO WORDS from the passage. Young trees need reliable ______.', inputType: 'text', answer: 'watering', exp: 'Paragraph E notes that young trees need reliable watering.' }
+          ]
+        },
+        {
+          title: 'Passage 3: What Counts as a Good Scientific Explanation?',
+          meta: 'Academic · Paragraphs A–F · Questions 27–40',
+          paragraphs: [
+            { label: 'A', text: `A successful scientific explanation is often expected to do two things that appear to conflict: simplify a complicated world and remain faithful to it. A model of a river, a market or a disease cannot include every detail, because then it would be as complex as the thing it represents. Scientists therefore select features they believe matter to a question and set others aside. The resulting account may be useful without being a miniature copy of reality. This raises a philosophical problem: when a model predicts an event accurately, does that show that its picture of the underlying world is true, or only that it is adequate for a particular purpose? The issue is not merely abstract. A model can shape decisions about transport, health or the environment, and those decisions may affect people who never see its equations. Judging an explanation therefore involves asking both what it represents and what work it is being asked to do.` },
+            { label: 'B', text: `Consider a map that represents a coastline as a smooth line. At a small scale, this is practical: a traveller can plan a route without seeing every inlet and rock. At a much larger scale, the same line becomes misleading because details omitted earlier now determine whether a boat can pass safely. The map has not suddenly become false; rather, its usefulness depends on the question and scale. Scientific models behave similarly. A model designed to estimate average disease spread may guide broad planning while being unable to predict which individual will become ill. Trouble begins when a result that is reliable for one purpose is treated as an answer to a different question. A population estimate, for instance, cannot be converted into a certain forecast for a particular household without additional evidence. The distinction between a useful approximation and a claim about an individual is easy to overlook when a chart is presented without its assumptions.` },
+            { label: 'C', text: `One way to judge a model is to test its predictions against observations it was not built to explain. A climate model, for example, can be compared with later measurements, while a laboratory theory can be challenged by an experiment designed to distinguish it from a rival account. Repeated success increases confidence, but it does not prove that the model contains every mechanism in nature. Observations themselves also require instruments, definitions and decisions about which readings count. For that reason, a useful test is not a view from nowhere; it is a disciplined procedure that makes assumptions visible and allows other researchers to examine them. Independent replication is valuable because it reveals whether a result depends on a particular laboratory or data-handling choice. When a prediction fails, the result may expose a faulty model, an unreliable measurement or an overlooked condition, so researchers must investigate before deciding which part to revise.` },
+            { label: 'D', text: `A second criterion is explanatory reach: can the same principles illuminate more than one case? A theory that links falling objects with planetary motion may be more powerful than separate descriptions of each, because it identifies a pattern shared across very different settings. Yet broad reach carries a risk. If a theory is stretched to cover every possible outcome, it may become difficult to test and therefore less informative. Scientists often respond by stating boundary conditions: the circumstances under which a model is expected to work. A limitation is not necessarily a defect; clearly stated limits can make a theory more precise by showing where further explanation is needed. A bridge design, for example, may be dependable only within specified ranges of load and wind. Stating those ranges does not weaken the engineering account; it helps users apply it responsibly and highlights the questions that require another model or further testing.` },
+            { label: 'E', text: `Explanations also have social lives. A model used to allocate medical resources or predict flood risk can influence decisions beyond a laboratory, and the people affected may ask which uncertainties were included. Communicating a range of possible outcomes is not an admission that research has failed. It can help decision-makers compare the cost of acting now with the cost of waiting for better evidence. At the same time, uncertainty should not be used to imply that all claims are equally credible. Evidence can strongly favour one explanation over another even when important details remain unsettled. Honest communication therefore requires both proportion and context. Officials need to know whether a range represents ordinary variation, limited data or disagreement between methods, because each calls for a different response. Researchers also have a responsibility to say when a model was not designed to answer the question a public audience is asking.` },
+            { label: 'F', text: `The demand for a single, final explanation is understandable, especially when public decisions are urgent. But scientific knowledge often advances through a sequence of models, each answering a question more carefully or exposing a new one. Earlier models may remain useful in limited settings even after a broader account appears. The aim is not to celebrate uncertainty for its own sake, nor to excuse weak reasoning. It is to match the strength of a claim to the evidence, specify the task for which an explanation works and remain prepared to revise it. On this view, scientific understanding is less like a finished portrait than a set of tested instruments whose value depends on how responsibly they are used. Revision is not an admission that earlier work was worthless: it may reflect better measurements, a newly observed condition or a more demanding question. The discipline lies in explaining what changed and why, rather than presenting each new account as the final word.` }
+          ],
+          questions: [
+            { num: 27, type: 'Yes/No/Not Given', text: 'A model that predicts accurately must be a complete copy of reality.', options: ['YES', 'NO', 'NOT GIVEN'], answer: 'NO', exp: 'Paragraph A says models omit details and may be useful without being miniature copies of reality.' },
+            { num: 28, type: 'Yes/No/Not Given', text: 'A map’s usefulness may depend on the scale at which it is used.', options: ['YES', 'NO', 'NOT GIVEN'], answer: 'YES', exp: 'Paragraph B contrasts the practical small-scale map with its misleading use at a larger scale.' },
+            { num: 29, type: 'Yes/No/Not Given', text: 'Repeated successful tests prove that a model includes every natural mechanism.', options: ['YES', 'NO', 'NOT GIVEN'], answer: 'NO', exp: 'Paragraph C says repeated success increases confidence but does not prove the model includes every mechanism.' },
+            { num: 30, type: 'Yes/No/Not Given', text: 'The writer believes every scientific model should be abandoned as soon as a newer one appears.', options: ['YES', 'NO', 'NOT GIVEN'], answer: 'NO', exp: 'Paragraph F says earlier models can remain useful in limited settings.' },
+            { num: 31, type: 'Matching Headings', text: 'Choose the correct heading for Paragraph A.', options: ['i. Communicating uncertainty in public decisions', 'ii. The tension between simplicity and fidelity', 'iii. Setting useful limits on a theory', 'iv. Testing beyond familiar observations'], answer: 'ii', exp: 'Paragraph A introduces the conflict between simplifying a subject and representing it faithfully.' },
+            { num: 32, type: 'Matching Headings', text: 'Choose the correct heading for Paragraph D.', options: ['i. Communicating uncertainty in public decisions', 'ii. The tension between simplicity and fidelity', 'iii. Setting useful limits on a theory', 'iv. Testing beyond familiar observations'], answer: 'iii', exp: 'Paragraph D discusses explanatory reach, the risk of overextension and explicit boundary conditions.' },
+            { num: 33, type: 'Matching Information', text: 'Which paragraph warns that a result for one purpose may be misused for another?', options: ['A', 'B', 'C', 'D', 'E', 'F'], answer: 'B', exp: 'Paragraph B says a model reliable for one purpose can be mistaken for an answer to a different question.' },
+            { num: 34, type: 'Matching Information', text: 'Which paragraph says observations depend on instruments and definitions?', options: ['A', 'B', 'C', 'D', 'E', 'F'], answer: 'C', exp: 'Paragraph C notes that observations require instruments, definitions and decisions about readings.' },
+            { num: 35, type: 'Summary Completion', text: 'Complete the summary. Use NO MORE THAN TWO WORDS from the passage. Models are judged by tests and by their explanatory ______.', inputType: 'text', answer: 'reach', exp: 'Paragraph D names explanatory reach as a second criterion for judging a model.' },
+            { num: 36, type: 'Summary Completion', text: 'Complete the summary. Use NO MORE THAN TWO WORDS from the passage. Scientists state ______ conditions to identify where a model should work.', inputType: 'text', answer: 'boundary', exp: 'Paragraph D says scientists state boundary conditions for the circumstances in which a model is expected to work.' },
+            { num: 37, type: 'Summary Completion', text: 'Complete the summary. Use NO MORE THAN TWO WORDS from the passage. Earlier models may remain useful in ______ settings.', inputType: 'text', answer: 'limited', exp: 'Paragraph F says earlier models may remain useful in limited settings.' },
+            { num: 38, type: 'Multiple Choice', text: 'Why might a smooth coastline on a map become misleading?', options: ['A. The map has no scale', 'B. Details omitted at one scale may matter at another', 'C. Coastlines never change', 'D. Travellers cannot use maps'], answer: 'B', exp: 'Paragraph B explains that omitted inlets and rocks matter when the map is viewed at a larger scale.' },
+            { num: 39, type: 'Multiple Choice', text: 'What is the danger of stretching a theory to cover every possible outcome?', options: ['A. It becomes difficult to test', 'B. It predicts too precisely', 'C. It loses all boundary conditions', 'D. It makes observations unnecessary'], answer: 'A', exp: 'Paragraph D says a theory covering every outcome may become difficult to test and less informative.' },
+            { num: 40, type: 'Multiple Choice', text: 'Which best expresses the writer’s view of scientific understanding?', options: ['A. It should end in one unquestionable portrait', 'B. It advances through tested explanations used within their limits', 'C. It is impossible to improve', 'D. It should avoid public decisions'], answer: 'B', exp: 'Paragraph F presents knowledge as a sequence of tested models whose claims should match evidence and purpose.' }
+          ]
+        }
+      ]
+    }];
+
+    DATA_BANK.general.reading = [{
+      id: 'general-reading-original-2026',
+      title: 'General Training Reading Paper 1: Community Services, Workplace Guide & Repair',
+      passages: [
+        {
+          title: 'Section 1: Community Information',
+          meta: 'General Training · Six everyday texts · Questions 1–14',
+          paragraphs: [
+            { label: 'A', text: `HARBORVIEW LIBRARY — STUDY ROOMS. Small rooms are free for library members and may be booked online up to five days ahead. A booking lasts 90 minutes; if you arrive more than ten minutes late, staff may release the room. Ask at the desk for the key. Food is not permitted, but drinks in closed containers are welcome. The library is open until 8 p.m. Monday to Thursday and 5 p.m. on Friday. Weekend opening hours remain unchanged during the current renovation.` },
+            { label: 'B', text: `NORTHSIDE COMMUNITY CLINIC — NEW PATIENTS. Please bring photo identification and a list of medicines to your first appointment. The clinic accepts walk-ins from 8 to 10 a.m. on weekdays, subject to availability; booked appointments take priority. Cancellations should be made by telephone at least four hours beforehand. There is no charge for changing an appointment, although missed appointments may delay a future booking. The pharmacy beside reception closes at 6 p.m.` },
+            { label: 'C', text: `RIVERSIDE BUS NOTICE. From 12 May, buses on Route 6 will use temporary stop C outside the sports centre while bridge repairs continue. Buses will leave the stop at the usual times, but the journey may take up to 12 minutes longer in the evening. Passengers needing step-free access should use the marked boarding point beside the ticket machine. The change is expected to last until the end of June. Route 8 is not affected.` },
+            { label: 'D', text: `MEADOWS LEISURE CENTRE — MEMBERSHIPS. A monthly adult pass costs £38 and includes the fitness room and public swimming sessions. A locker is available for a refundable £5 key deposit. Members may cancel by giving 14 days’ notice before the next payment date. Induction appointments are required before using the weights area and can be booked at reception. Children under 16 must be accompanied by an adult in the pool.` },
+            { label: 'E', text: `GREEN LANE ADULT LEARNING. The evening computer course begins on 3 September and meets on Tuesdays for six weeks, from 6:30 to 8 p.m. The fee is £48, including printed materials; learners should bring their own laptop if they have one. Places are limited to twelve. A free introductory session will be held on 27 August, but attendance at that session does not reserve a place on the full course. Register online or at the centre desk.` },
+            { label: 'F', text: `OLD TOWN FARMERS’ MARKET. Open Saturday, 8 a.m. to 1 p.m., in the covered square beside the museum. Stalls sell seasonal vegetables, bread, plants and handmade household goods. The cash machine inside the museum is unavailable during renovations, so visitors are advised to bring cash; several traders accept contactless payment. Dogs are welcome on leads. The market moves to the school hall only during severe weather, with a notice posted on the council website by 7 a.m.` }
+          ],
+          questions: [
+            { num: 1, type: 'True/False/Not Given', text: 'Library study rooms can be reserved five days in advance.', options: ['TRUE', 'FALSE', 'NOT GIVEN'], answer: 'TRUE', exp: 'Text A says rooms may be booked up to five days ahead.' },
+            { num: 2, type: 'True/False/Not Given', text: 'A late library visitor can keep a room regardless of when they arrive.', options: ['TRUE', 'FALSE', 'NOT GIVEN'], answer: 'FALSE', exp: 'Text A says staff may release the room after a visitor is more than ten minutes late.' },
+            { num: 3, type: 'True/False/Not Given', text: 'The clinic charges patients for changing appointments.', options: ['TRUE', 'FALSE', 'NOT GIVEN'], answer: 'FALSE', exp: 'Text B states there is no charge for changing an appointment.' },
+            { num: 4, type: 'True/False/Not Given', text: 'Route 6 will take longer during evening travel while the bridge is repaired.', options: ['TRUE', 'FALSE', 'NOT GIVEN'], answer: 'TRUE', exp: 'Text C warns that the journey may take up to 12 minutes longer in the evening.' },
+            { num: 5, type: 'True/False/Not Given', text: 'The adult learning computer course provides laptops for every student.', options: ['TRUE', 'FALSE', 'NOT GIVEN'], answer: 'FALSE', exp: 'Text E asks learners to bring their own laptop if they have one; it does not promise one for each student.' },
+            { num: 6, type: 'Matching Information', text: 'Which text gives instructions for step-free boarding?', options: ['A', 'B', 'C', 'D', 'E', 'F'], answer: 'C', exp: 'Text C identifies the marked step-free boarding point beside the ticket machine.' },
+            { num: 7, type: 'Matching Information', text: 'Which text describes a refundable key deposit?', options: ['A', 'B', 'C', 'D', 'E', 'F'], answer: 'D', exp: 'Text D says the locker key requires a refundable £5 deposit.' },
+            { num: 8, type: 'Matching Information', text: 'Which text gives a warning about market arrangements in severe weather?', options: ['A', 'B', 'C', 'D', 'E', 'F'], answer: 'F', exp: 'Text F says the market moves indoors during severe weather and where to find confirmation.' },
+            { num: 9, type: 'Note Completion', text: 'Complete the note. Use NO MORE THAN TWO WORDS from the texts. Clinic patients should bring photo identification and a list of ______.', inputType: 'text', answer: 'medicines', exp: 'Text B asks new patients to bring a list of medicines.' },
+            { num: 10, type: 'Note Completion', text: 'Complete the note. Use NO MORE THAN TWO WORDS from the texts. The leisure-centre adult pass costs £______ each month.', inputType: 'text', answer: '38', exp: 'Text D gives the monthly adult-pass price as £38.' },
+            { num: 11, type: 'Note Completion', text: 'Complete the note. Use NO MORE THAN TWO WORDS from the texts. The computer course meets on ______ evenings.', inputType: 'text', answer: 'Tuesdays', exp: 'Text E says the six-week course meets on Tuesdays.' },
+            { num: 12, type: 'Multiple Choice', text: 'How long does a library room booking last?', options: ['A. 45 minutes', 'B. 60 minutes', 'C. 90 minutes', 'D. 2 hours'], answer: 'C', exp: 'Text A states that a booking lasts 90 minutes.' },
+            { num: 13, type: 'Multiple Choice', text: 'Which bus route is unaffected by the bridge work?', options: ['A. Route 4', 'B. Route 6', 'C. Route 8', 'D. Route 12'], answer: 'C', exp: 'Text C explicitly says Route 8 is not affected.' },
+            { num: 14, type: 'Multiple Choice', text: 'When will the market move to the school hall?', options: ['A. Every Saturday', 'B. Only in severe weather', 'C. Whenever cash is unavailable', 'D. During all renovations'], answer: 'B', exp: 'Text F says it moves to the school hall only during severe weather.' }
+          ]
+        },
+        {
+          title: 'Section 2: Staff Handbook and Workplace Procedures',
+          meta: 'General Training · Three workplace texts · Questions 15–27',
+          paragraphs: [
+            { label: 'A', text: `FLEXIBLE WORKING — STAFF GUIDE. Employees who have completed a three-month induction may request up to two remote-working days each week. Requests are reviewed by the line manager and must identify how team cover will be maintained. Wednesday is the shared office day for all departments; staff should attend in person unless an adjustment has been agreed. A remote day is not an additional day of leave, and employees remain responsible for being reachable during their normal contracted hours. New starters may discuss future arrangements with their manager, but the policy does not grant remote work automatically during induction.` },
+            { label: 'B', text: `WORKPLACE SAFETY AND INCIDENTS. Keep fire exits and marked walkways clear at all times. Report a spill or damaged equipment to the facilities desk immediately; do not attempt to repair electrical items yourself. First-aid kits are kept beside the ground-floor reception desk and in the second-floor staff kitchen. In an evacuation, use the nearest safe stairwell and assemble in the public garden across Mill Street. A trained fire marshal will check attendance. Visitors must be accompanied out of the building, and no one should re-enter until the duty manager gives permission.` },
+            { label: 'C', text: `LEAVE, EXPENSES AND DEVELOPMENT. Full-time staff receive 22 days of paid annual leave each calendar year, excluding public holidays. Requests for more than three consecutive working days should be submitted at least 15 days in advance; approval depends on team cover. Itemised business-expense claims must be filed within 30 days and are normally reimbursed within ten working days after approval. Each employee may claim up to £600 annually for an approved professional course. The employee’s manager must approve the course before enrolment, and proof of attendance is required before reimbursement.` }
+          ],
+          questions: [
+            { num: 15, type: 'True/False/Not Given', text: 'Employees can request remote work after completing induction.', options: ['TRUE', 'FALSE', 'NOT GIVEN'], answer: 'TRUE', exp: 'Text A allows a request after the three-month induction.' },
+            { num: 16, type: 'True/False/Not Given', text: 'Every employee may work remotely on Wednesdays without permission.', options: ['TRUE', 'FALSE', 'NOT GIVEN'], answer: 'FALSE', exp: 'Text A sets Wednesday as the shared office day unless an adjustment is agreed.' },
+            { num: 17, type: 'True/False/Not Given', text: 'The fire marshal gives permission before staff re-enter after an evacuation.', options: ['TRUE', 'FALSE', 'NOT GIVEN'], answer: 'FALSE', exp: 'Text B says the duty manager, not the fire marshal, gives permission to re-enter.' },
+            { num: 18, type: 'True/False/Not Given', text: 'Employees must submit an expense claim within 30 days.', options: ['TRUE', 'FALSE', 'NOT GIVEN'], answer: 'TRUE', exp: 'Text C requires itemised claims to be filed within 30 days.' },
+            { num: 19, type: 'Matching Information', text: 'Which text explains how remote-work requests are assessed?', options: ['A', 'B', 'C'], answer: 'A', exp: 'Text A says line managers review requests and consider team cover.' },
+            { num: 20, type: 'Matching Information', text: 'Which text gives the location of first-aid kits?', options: ['A', 'B', 'C'], answer: 'B', exp: 'Text B lists the reception desk and second-floor staff kitchen.' },
+            { num: 21, type: 'Matching Information', text: 'Which text describes the evidence needed for a course reimbursement?', options: ['A', 'B', 'C'], answer: 'C', exp: 'Text C requires prior manager approval and proof of attendance.' },
+            { num: 22, type: 'Note Completion', text: 'Complete the notes. Use NO MORE THAN TWO WORDS from the texts. The shared in-person office day is ______.', inputType: 'text', answer: 'Wednesday', exp: 'Text A names Wednesday as the shared office day.' },
+            { num: 23, type: 'Note Completion', text: 'Complete the notes. Use NO MORE THAN TWO WORDS from the texts. Staff assemble in the public garden across ______.', inputType: 'text', answer: 'Mill Street', exp: 'Text B gives the assembly point as the public garden across Mill Street.' },
+            { num: 24, type: 'Note Completion', text: 'Complete the notes. Use NO MORE THAN TWO WORDS from the texts. The annual course allowance is £______ per employee.', inputType: 'text', answer: '600', exp: 'Text C sets the professional-course allowance at £600 annually.' },
+            { num: 25, type: 'Multiple Choice', text: 'How many paid annual-leave days do full-time staff receive?', options: ['A. 15', 'B. 20', 'C. 22', 'D. 30'], answer: 'C', exp: 'Text C states 22 paid days, excluding public holidays.' },
+            { num: 26, type: 'Multiple Choice', text: 'What should an employee do if electrical equipment is damaged?', options: ['A. Repair it personally', 'B. Report it to the facilities desk', 'C. Move it to the stairwell', 'D. Wait until the weekly inspection'], answer: 'B', exp: 'Text B says to report damaged equipment immediately and not to repair electrical items yourself.' },
+            { num: 27, type: 'Multiple Choice', text: 'When should a course be approved?', options: ['A. Before enrolment', 'B. After the final examination', 'C. At the end of the calendar year', 'D. Only after reimbursement'], answer: 'A', exp: 'Text C requires the manager to approve the course before enrolment.' }
+          ]
+        },
+        {
+          title: 'Section 3: The Quiet Value of Repairing Things',
+          meta: 'General Training · General-interest article · Paragraphs A–F · Questions 28–40',
+          paragraphs: [
+            { label: 'A', text: `A broken toaster or a coat with a loose seam can seem like a minor inconvenience, yet the usual response is increasingly to replace rather than repair. Shops make new goods easy to buy, while replacement parts and repair advice may be difficult to find. The decision is not always careless: a repair can cost more than a modest appliance, and an unreliable device may be unsafe. But when an object is discarded simply because its fault is unfamiliar, a useful set of skills and materials leaves the household. Community repair groups have begun to challenge that habit by treating maintenance as a shared activity rather than a specialist service. The idea is not to preserve every possession indefinitely, but to make a considered choice before an item is thrown away. This small pause can reveal whether the problem is simple, whether a part is available and whether professional help is needed.` },
+            { label: 'B', text: `These groups take many forms. Some hold monthly sessions in libraries; others meet in school workshops or neighbourhood halls. Visitors bring an item and work beside a volunteer who has experience with sewing, bicycles, small electronics or furniture. The arrangement is deliberately different from a conventional repair counter: the owner is encouraged to watch, ask questions and, where safe, take part. Organisers often limit the number of items each person can bring because a session depends on volunteer time and available tools. Not every object can be restored, and responsible groups explain when a repair is unsafe or uneconomic rather than promising a successful outcome. Some groups ask visitors to describe the fault when booking, which helps organisers prepare suitable tools and match each item with a volunteer.` },
+            { label: 'C', text: `The educational benefit may be more lasting than the repaired object. A visitor who learns how to replace a zip or clean a bicycle chain can apply that knowledge later without waiting for another event. Volunteers also learn from one another; an electrician may have no experience with textiles, while a skilled stitcher may be unfamiliar with appliance testing. This exchange does not turn an occasional participant into a qualified technician, and organisers make clear that complex electrical work belongs with trained professionals. Still, a basic understanding of how objects are assembled can make consumers more confident about asking for repairs and more attentive to how they use what they own. Some participants return with a different item and a better question, while others simply pass a technique to family members.` },
+            { label: 'D', text: `Environmental arguments for repair are persuasive but need qualification. Producing a new device requires materials, energy and transport, so extending the life of a serviceable product can avoid some of those costs. Yet an old refrigerator that consumes excessive electricity may have a larger impact in use than a newer efficient model. The answer depends on the product, its condition and the energy system in which it operates. Repair groups therefore tend to focus on keeping suitable goods in use, not on declaring that replacement is always wrong. Their practical contribution is to make the options visible: a person can compare repair, continued use and responsible recycling instead of assuming that disposal is the only choice. The comparison can be difficult because manufacturing data are not always available to householders.` },
+            { label: 'E', text: `There are social benefits as well. People who attend a repair session may meet neighbours they would otherwise pass on the street, and the work gives conversation a natural focus. For someone on a limited income, a free diagnosis can be valuable even if the group cannot provide a lasting fix. Older residents may share techniques that are rarely taught formally, while younger participants bring familiarity with newer devices. Such meetings can build trust, but they do not automatically solve isolation or poverty. Their scale is modest, and their success depends on accessible venues, patient volunteers and a culture in which asking for help carries no embarrassment. Organisers often make the atmosphere deliberately welcoming, offering tea and allowing visitors to watch before deciding to participate.` },
+            { label: 'F', text: `The greatest obstacle is often not a lack of willingness but the design of products and the organisation of repair. Glued cases, unavailable components and software that stops working after an update can make a simple fault impossible to address. Some manufacturers publish manuals and sell parts; others restrict access, sometimes for safety reasons and sometimes to protect commercial interests. Local groups can demonstrate demand for repair, but they cannot compel companies to redesign goods. Supporters argue for clearer repair information, durable product standards and affordable parts. Whether or not policy changes follow, the groups have already altered the question people ask: not only what should be bought next, but what knowledge and cooperation would allow an existing object to serve longer.` }
+          ],
+          questions: [
+            { num: 28, type: 'Yes/No/Not Given', text: 'The writer accepts that replacing an appliance can sometimes be the safer choice.', options: ['YES', 'NO', 'NOT GIVEN'], answer: 'YES', exp: 'Paragraph A says replacement may be justified when a device is unreliable or unsafe.' },
+            { num: 29, type: 'Yes/No/Not Given', text: 'Repair groups guarantee that every item brought to a session will be fixed.', options: ['YES', 'NO', 'NOT GIVEN'], answer: 'NO', exp: 'Paragraph B says not every object can be restored and responsible groups do not promise success.' },
+            { num: 30, type: 'Yes/No/Not Given', text: 'The writer believes attending a repair session qualifies a person to carry out complex electrical work.', options: ['YES', 'NO', 'NOT GIVEN'], answer: 'NO', exp: 'Paragraph C distinguishes basic learning from qualified technical work.' },
+            { num: 31, type: 'Yes/No/Not Given', text: 'Repair is environmentally preferable in every case.', options: ['YES', 'NO', 'NOT GIVEN'], answer: 'NO', exp: 'Paragraph D explains that an old, inefficient refrigerator may have greater use-phase impact than a new model.' },
+            { num: 32, type: 'Matching Information', text: 'Which paragraph gives examples of different venues for repair groups?', options: ['A', 'B', 'C', 'D', 'E', 'F'], answer: 'B', exp: 'Paragraph B mentions libraries, school workshops and neighbourhood halls.' },
+            { num: 33, type: 'Matching Information', text: 'Which paragraph discusses barriers created by product design and restricted parts?', options: ['A', 'B', 'C', 'D', 'E', 'F'], answer: 'F', exp: 'Paragraph F describes glued cases, unavailable components and restricted repair information.' },
+            { num: 34, type: 'Matching Information', text: 'Which paragraph describes the value of a diagnosis for someone with limited income?', options: ['A', 'B', 'C', 'D', 'E', 'F'], answer: 'E', exp: 'Paragraph E says a free diagnosis can help a person on a limited income even without a lasting fix.' },
+            { num: 35, type: 'Summary Completion', text: 'Complete the summary. Use NO MORE THAN TWO WORDS from the passage. Visitors learn by working beside an experienced ______.', inputType: 'text', answer: 'volunteer', exp: 'Paragraph B says visitors work beside a volunteer experienced in a relevant skill.' },
+            { num: 36, type: 'Summary Completion', text: 'Complete the summary. Use NO MORE THAN TWO WORDS from the passage. A basic repair session does not make someone a qualified ______.', inputType: 'text', answer: 'technician', exp: 'Paragraph C says occasional participation does not make someone a qualified technician.' },
+            { num: 37, type: 'Summary Completion', text: 'Complete the summary. Use NO MORE THAN TWO WORDS from the passage. The environmental effect depends partly on the energy used while a product is in ______.', inputType: 'text', answer: 'use', exp: 'Paragraph D compares the impact of manufacturing with the electricity an appliance uses in service.' },
+            { num: 38, type: 'Multiple Choice', text: 'Why do organisers sometimes limit the number of items each visitor may bring?', options: ['A. To protect the sale of new goods', 'B. Because tools and volunteer time are limited', 'C. To prevent visitors from asking questions', 'D. Because all repairs require specialists'], answer: 'B', exp: 'Paragraph B says sessions depend on available tools and volunteer time.' },
+            { num: 39, type: 'Multiple Choice', text: 'What is the writer’s main qualification of the social benefits of repair groups?', options: ['A. They can build connections but cannot by themselves solve larger problems', 'B. They are useful only to older residents', 'C. They remove the need for public services', 'D. They prevent people from meeting neighbours'], answer: 'A', exp: 'Paragraph E values contact and trust while stating that the groups do not automatically solve isolation or poverty.' },
+            { num: 40, type: 'Multiple Choice', text: 'What change in thinking does the writer associate with repair groups?', options: ['A. Asking how an existing object might remain useful', 'B. Buying the most expensive product available', 'C. Avoiding all new technology', 'D. Treating every discarded item as recyclable'], answer: 'A', exp: 'Paragraph F says people increasingly ask what knowledge and cooperation could help an object serve longer.' }
+          ]
+        }
+      ]
+    }];
+
     function listeningItems(rows) {
       return rows.map((row, index) => ({
         num: index + 1,
@@ -1343,6 +1605,252 @@
     let sInterval = null, sTime = 60;
     let lockedInterval = null, lockedTime = 3600, anxietyMode = false, audioCtx = null;
     let localAudioUrl = null;
+    const SKILLS = ['reading', 'listening', 'writing', 'speaking'];
+    const skillFlowState = Object.fromEntries(SKILLS.map(skill => [skill, { phase: 'tests', testIndex: 0, mode: '' }]));
+    let activeSkill = null;
+    let workspaceClockInterval = null, workspaceClockRemaining = 0, workspaceClockDuration = 0, workspaceClockSkill = '';
+
+    function skillTitle(skill) {
+      return skill.charAt(0).toUpperCase() + skill.slice(1);
+    }
+
+    function getSkillTests(skill) {
+      const bank = DATA_BANK[activeTrack];
+      if (skill === 'reading') return bank.reading.map(paper => ({
+        title: paper.title,
+        detail: `${paper.passages.length} passages · ${paper.passages.reduce((count, passage) => count + passage.questions.length, 0)} questions · 60 minutes`
+      }));
+      if (skill === 'listening') return bank.listening.map(paper => ({
+        title: paper.title,
+        detail: `${Math.min(4, Math.max(1, Math.ceil(paper.questions.length / 5)))} sections · ${paper.questions.length} questions · 4 accent options`
+      }));
+      if (skill === 'writing') return [{
+        title: `${activeTrack === 'academic' ? 'Academic' : 'General Training'} Writing Paper 1`,
+        detail: `${bank.writing.length} tasks · ${bank.writing.map(task => `${task.label} (${task.target}+ words)`).join(' · ')}`
+      }];
+      if (skill === 'speaking') return [{
+        title: `${activeTrack === 'academic' ? 'Academic' : 'General Training'} Speaking Paper 1`,
+        detail: `${bank.speaking.parts.length} parts · 1-minute preparation · 2-minute long turn`
+      }];
+      return [];
+    }
+
+    function setupSkillWorkspaces() {
+      SKILLS.forEach(skill => {
+        const section = document.getElementById(`${skill}-section`);
+        const flow = document.createElement('div');
+        flow.className = 'skill-flow';
+        flow.id = `skill-flow-${skill}`;
+        const workspace = document.createElement('div');
+        workspace.className = 'skill-workspace-content';
+        while (section.firstChild) workspace.appendChild(section.firstChild);
+        section.append(flow, workspace);
+        renderSkillFlow(skill);
+      });
+      document.body.dataset.view = 'home';
+    }
+
+    function renderSkillFlow(skill) {
+      const flow = document.getElementById(`skill-flow-${skill}`);
+      if (!flow) return;
+      const state = skillFlowState[skill];
+      const tests = getSkillTests(skill);
+      const testIndex = Math.min(state.testIndex, Math.max(tests.length - 1, 0));
+      const selectedTest = tests[testIndex];
+      const isActive = state.phase === 'workspace';
+      const stepLabel = isActive ? 'Step 3 · Test active' : state.phase === 'tests' ? 'Step 1 · Cambridge-style test list' : state.phase === 'mode' ? 'Step 2 · Choose a mode' : 'Step 3 · Ready to start';
+      let stepContent = '';
+      if (state.phase === 'tests') {
+        stepContent = `<p class="skill-flow-copy">Choose an original ${activeTrack === 'academic' ? 'Academic' : 'General Training'} ${skillTitle(skill)} practice paper.</p>
+          <div class="skill-test-list">${tests.map((test, index) => `<button type="button" class="skill-test-card" aria-pressed="${index === testIndex}" onclick="selectSkillTest('${skill}', ${index})"><strong>${escapeHTML(test.title)}</strong><span>${escapeHTML(test.detail)}</span></button>`).join('')}</div>`;
+      } else if (state.phase === 'mode') {
+        stepContent = `<p class="skill-flow-copy"><strong>${escapeHTML(selectedTest.title)}</strong><br/>${escapeHTML(selectedTest.detail)}</p>
+          <p class="skill-flow-copy">Select how you want to practise this paper.</p>
+          <div class="skill-mode-list">
+            <button type="button" class="skill-mode-card" aria-pressed="${state.mode === 'simulator'}" onclick="selectSkillMode('${skill}', 'simulator')"><strong>Simulator Mode</strong><span>Exam conditions, timed where applicable, with examiner scoring and a five-minute warning.</span></button>
+            <button type="button" class="skill-mode-card" aria-pressed="${state.mode === 'simple'}" onclick="selectSkillMode('${skill}', 'simple')"><strong>Simple Mode</strong><span>Relaxed practice without a strict countdown; work at your pace and check responses when ready.</span></button>
+          </div>`;
+      } else if (state.phase === 'ready') {
+        const modeName = state.mode === 'simulator' ? 'Simulator Mode' : 'Simple Mode';
+        stepContent = `<p class="skill-flow-copy"><strong>${escapeHTML(selectedTest.title)}</strong><br/>${escapeHTML(selectedTest.detail)}</p>
+          <p class="skill-flow-status">${modeName} selected. Start when you are ready.</p>`;
+      } else {
+        const modeName = state.mode === 'simulator' ? 'Simulator Mode' : 'Simple Mode';
+        const clockVisible = state.mode === 'simulator' && (skill === 'listening' || skill === 'writing');
+        stepContent = `<p class="skill-flow-copy"><strong>${escapeHTML(selectedTest.title)}</strong><br/>${modeName} · ${escapeHTML(selectedTest.detail)}</p>
+          <div class="skill-flow-actions">
+            <span class="skill-flow-status">${state.mode === 'simple' ? 'Relaxed practice · no strict countdown' : 'Exam session in progress'}</span>
+            ${clockVisible ? `<div class="skill-simulator-clock" id="skill-simulator-clock"><span class="timer-pill" id="skill-workspace-timer" aria-live="polite">${fmtTime(workspaceClockRemaining)}</span><button type="button" class="btn btn-sm" id="skill-workspace-timer-btn" onclick="toggleWorkspaceClock()">${workspaceClockInterval ? 'Pause' : workspaceClockRemaining < workspaceClockDuration ? 'Resume' : 'Pause'}</button></div>` : ''}
+          </div>
+          <div id="skill-simulator-warning" class="skill-simulator-warning ${clockVisible && workspaceClockRemaining <= 300 && workspaceClockRemaining > 0 ? 'visible' : ''}" role="alert">5 MINUTES REMAINING — Review your answers before time expires.</div>`;
+      }
+
+      const hasTest = !!selectedTest;
+      const modeRequired = state.phase === 'ready';
+      flow.innerHTML = `<div class="skill-flow-header">
+          <div><div class="skill-flow-step">${stepLabel}</div><h3 class="skill-flow-title">${skillTitle(skill)} · ${activeTrack === 'academic' ? 'Academic' : 'General Training'}</h3></div>
+          <div class="controls-group">
+            ${isActive ? `<button type="button" class="btn btn-sm" onclick="backToSkillTests('${skill}')">Back to Tests</button>` : state.phase !== 'tests' ? `<button type="button" class="btn btn-sm" onclick="backToSkillTests('${skill}')">Back to Tests</button>` : ''}
+            <button type="button" class="btn btn-sm" onclick="openHome()">Back to Home</button>
+          </div>
+        </div>
+        ${stepContent}
+        ${modeRequired && hasTest ? `<div class="skill-flow-actions"><button type="button" class="btn btn-primary" onclick="startSkillTest('${skill}')">Start Test</button></div>` : ''}`;
+      const section = document.getElementById(`${skill}-section`);
+      const workspace = section.querySelector('.skill-workspace-content');
+      workspace.hidden = !isActive;
+      section.dataset.skillActive = String(document.body.dataset.view === 'skill' && activeSkill === skill);
+    }
+
+    function pauseWorkspaceClock() {
+      if (workspaceClockInterval) clearInterval(workspaceClockInterval);
+      workspaceClockInterval = null;
+      const button = document.getElementById('skill-workspace-timer-btn');
+      if (button && workspaceClockRemaining > 0) button.textContent = 'Resume';
+    }
+
+    function stopWorkspaceClock() {
+      pauseWorkspaceClock();
+      workspaceClockRemaining = 0;
+      workspaceClockDuration = 0;
+      workspaceClockSkill = '';
+    }
+
+    function updateWorkspaceClock() {
+      const timer = document.getElementById('skill-workspace-timer');
+      const warning = document.getElementById('skill-simulator-warning');
+      const button = document.getElementById('skill-workspace-timer-btn');
+      if (timer) timer.textContent = fmtTime(workspaceClockRemaining);
+      if (warning) warning.classList.toggle('visible', workspaceClockRemaining <= 300 && workspaceClockRemaining > 0);
+      if (workspaceClockRemaining > 0) return;
+      pauseWorkspaceClock();
+      if (button) { button.textContent = 'Time ended'; button.disabled = true; }
+      if (workspaceClockSkill === 'listening') checkListening();
+      else if (workspaceClockSkill === 'writing' && document.getElementById('writing-input').value.trim()) checkWriting();
+      else if (workspaceClockSkill === 'writing') showAppNotice('Writing time has ended. Add a response before requesting the examiner evaluation.');
+    }
+
+    function startWorkspaceClock(skill, seconds) {
+      pauseWorkspaceClock();
+      workspaceClockSkill = skill;
+      workspaceClockDuration = seconds;
+      workspaceClockRemaining = seconds;
+      workspaceClockInterval = setInterval(() => {
+        workspaceClockRemaining = Math.max(0, workspaceClockRemaining - 1);
+        updateWorkspaceClock();
+      }, 1000);
+      updateWorkspaceClock();
+    }
+
+    function toggleWorkspaceClock() {
+      if (workspaceClockInterval) {
+        pauseWorkspaceClock();
+        return;
+      }
+      if (workspaceClockRemaining <= 0) return;
+      workspaceClockInterval = setInterval(() => {
+        workspaceClockRemaining = Math.max(0, workspaceClockRemaining - 1);
+        updateWorkspaceClock();
+      }, 1000);
+      const button = document.getElementById('skill-workspace-timer-btn');
+      if (button) button.textContent = 'Pause';
+    }
+
+    function stopSkillActivity() {
+      stopReadingTimer();
+      pauseWorkspaceClock();
+      stopSpeakingTimer();
+      stopListeningAudio();
+    }
+
+    function openHome() {
+      stopSkillActivity();
+      activeSkill = null;
+      document.body.dataset.view = 'home';
+      delete document.body.dataset.mode;
+      SKILLS.forEach(skill => {
+        const section = document.getElementById(`${skill}-section`);
+        if (section) section.dataset.skillActive = 'false';
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openHistory() {
+      openHome();
+      document.getElementById('history-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function openSkill(skill) {
+      if (!SKILLS.includes(skill)) return;
+      stopSkillActivity();
+      activeSkill = skill;
+      skillFlowState[skill] = { phase: 'tests', testIndex: 0, mode: '' };
+      document.body.dataset.view = 'skill';
+      delete document.body.dataset.mode;
+      SKILLS.forEach(name => {
+        const section = document.getElementById(`${name}-section`);
+        if (section) section.dataset.skillActive = String(name === skill);
+      });
+      renderSkillFlow(skill);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function selectSkillTest(skill, index) {
+      if (!SKILLS.includes(skill) || activeSkill !== skill) return;
+      const tests = getSkillTests(skill);
+      if (!tests[index]) return;
+      skillFlowState[skill] = { phase: 'mode', testIndex: index, mode: '' };
+      renderSkillFlow(skill);
+    }
+
+    function selectSkillMode(skill, mode) {
+      if (!SKILLS.includes(skill) || activeSkill !== skill || !['simulator', 'simple'].includes(mode)) return;
+      const state = skillFlowState[skill];
+      if (!getSkillTests(skill)[state.testIndex]) return;
+      state.mode = mode;
+      state.phase = 'ready';
+      renderSkillFlow(skill);
+    }
+
+    function backToSkillTests(skill) {
+      if (!SKILLS.includes(skill) || activeSkill !== skill) return;
+      stopSkillActivity();
+      skillFlowState[skill].phase = 'tests';
+      skillFlowState[skill].mode = '';
+      document.body.dataset.mode = '';
+      const section = document.getElementById(`${skill}-section`);
+      section.querySelector('.skill-workspace-content').hidden = true;
+      renderSkillFlow(skill);
+    }
+
+    function startSkillTest(skill) {
+      if (!SKILLS.includes(skill) || activeSkill !== skill) return;
+      const state = skillFlowState[skill];
+      const test = getSkillTests(skill)[state.testIndex];
+      if (!test || !['simulator', 'simple'].includes(state.mode)) return;
+      stopSkillActivity();
+      document.body.dataset.mode = state.mode;
+      state.phase = 'workspace';
+      if (skill === 'reading') {
+        rPaperIdx = state.testIndex;
+        resetReading();
+      } else if (skill === 'listening') {
+        lPaperIdx = state.testIndex;
+        initListening();
+      } else if (skill === 'writing') {
+        wTaskIdx = 0;
+        initWriting();
+      } else if (skill === 'speaking') {
+        initSpeaking();
+      }
+      renderSkillFlow(skill);
+      if (state.mode !== 'simulator') return;
+      if (skill === 'reading') toggleReadingTimer();
+      else if (skill === 'listening') startWorkspaceClock(skill, 30 * 60);
+      else if (skill === 'writing') startWorkspaceClock(skill, 60 * 60);
+      else if (skill === 'speaking') startSpeakingTimer(60, 'Prep Time');
+      renderSkillFlow(skill);
+    }
 
     function showAppNotice(message) {
       const notice = document.getElementById('app-notice');
@@ -1400,6 +1908,7 @@
     function persistCurrentTrackProgress() {
       const trackState = appState[activeTrack];
       trackState.progress.reading = {
+        contentVersion: READING_CONTENT_VERSION,
         paperIdx: rPaperIdx,
         passageIdx: rPassageIdx,
         answers: rAnswers,
@@ -1426,7 +1935,11 @@
     function restoreTrackProgress(restoreReading) {
       const progress = appState[activeTrack].progress || {};
       if (restoreReading !== false) {
-        const reading = progress.reading || {};
+        let reading = progress.reading || {};
+        if (reading.contentVersion !== READING_CONTENT_VERSION) {
+          reading = {};
+          progress.reading = reading;
+        }
         rPaperIdx = Math.min(Math.max(Number(reading.paperIdx) || 0, 0), DATA_BANK[activeTrack].reading.length - 1);
         rPassageIdx = Number(reading.passageIdx) || 0;
         rAnswers = reading.answers && typeof reading.answers === 'object' ? reading.answers : {};
@@ -1462,6 +1975,7 @@
       document.getElementById('close-exam-btn').disabled = false;
       anxietyMode = false;
       document.getElementById('anxiety-toggle-btn').textContent = 'Anxiety Simulator: OFF';
+      stopWorkspaceClock();
     }
 
     function switchTrack(track) {
@@ -1483,7 +1997,7 @@
       document.getElementById('hero-desc').textContent = isAcad
         ? 'Complete Academic Reading, Listening, Writing, and Speaking practice with separate band conversion, examiner diagnostics, and track-specific progress.'
         : 'Complete General Training Reading, Listening, Writing, and Speaking practice with separate band conversion, examiner diagnostics, and track-specific progress.';
-      restoreTrackProgress(false);
+      restoreTrackProgress();
       renderReadingState();
       initListening();
       initWriting();
@@ -1495,6 +2009,11 @@
       renderDashboardStats();
       renderHistory();
       renderReadingConversionTable();
+      if (activeSkill) {
+        skillFlowState[activeSkill] = { phase: 'tests', testIndex: 0, mode: '' };
+        delete document.body.dataset.mode;
+        renderSkillFlow(activeSkill);
+      }
       saveAppState();
     }
 
@@ -1864,7 +2383,7 @@
       }
     }
     function toggleReadingTimer() {
-      if (rSubmitted) return;
+      if (rSubmitted || document.body.dataset.mode === 'simple') return;
       if (rInterval) { stopReadingTimer(); }
       else {
         document.getElementById('reading-timer-btn').textContent = 'Pause';
@@ -1941,7 +2460,8 @@
         return `${heading}<div class="q-card"><div class="q-text"><span class="q-num">${q.num}</span>${escapeHTML(q.text)}</div><input type="text" class="text-answer" id="lq-${q.num}" value="${escapeHTML(savedAnswers[index] || '')}" placeholder="Type your answer" oninput="persistCurrentTrackProgress()" /></div>`;
       }).join('');
       document.getElementById('listening-report').classList.remove('visible');
-      document.getElementById('listening-status').textContent = 'Ready · 4 sections · 20 questions';
+      const sectionCount = Math.min(4, Math.max(1, Math.ceil(item.questions.length / 5)));
+      document.getElementById('listening-status').textContent = `Ready · ${sectionCount} sections · ${item.questions.length} questions`;
     }
     function changeListeningPaper(i) {
       persistCurrentTrackProgress();
@@ -2389,6 +2909,7 @@
     }
 
     /* Boot */
+    setupSkillWorkspaces();
     loadDisplayPreferences();
     initReadingSplitter();
     restoreTrackProgress();
